@@ -5,7 +5,7 @@ const { WebSocketServer } = require('ws');
 const twilio = require('twilio');
 const { createClient, LiveTranscriptionEvents } = require('@deepgram/sdk');
 
-const { getAssistantReply } = require('./lib/claudeAgent');
+const { getAssistantReply, getTurnWaitMs } = require('./lib/claudeAgent');
 const { textToSpeechUlaw } = require('./lib/elevenLabsTTS');
 const { sendTranscriptEmail } = require('./lib/emailTranscript');
 const { getGreeting, getFallbackMessage } = require('./lib/content');
@@ -143,6 +143,7 @@ wss.on('connection', (twilioWs) => {
           hangUpWithMessage: speakAndHangUp,
           reportProblem,
           emailTranscript: sendTranscriptEmail,
+          getTurnWaitMs,
           allowInterruptions: ALLOW_INTERRUPTIONS
         });
         session.start({ streamSid, callSid, callerNumber });
